@@ -155,7 +155,16 @@
     border:1px solid var(--line); color:var(--ink-dim); white-space:nowrap;
   }
   .repo-desc{color:var(--ink-dim); font-size:14.5px; margin:10px 0 14px; max-width:65ch;}
-  .repo-meta{display:flex; gap:16px; flex-wrap:wrap; align-items:center;}
+  .repo-meta{display:flex; gap:16px; flex-wrap:wrap; align-items:center; justify-content:space-between;}
+  .repo-meta-left{display:flex; gap:16px; flex-wrap:wrap; align-items:center;}
+  .view-btn{
+    font-family:'JetBrains Mono',monospace; font-size:12.5px; font-weight:600; color:var(--gold);
+    display:inline-flex; align-items:center; gap:6px; white-space:nowrap;
+    transition:gap .15s ease, color .15s ease;
+  }
+  .view-btn:hover{color:#f0af53; gap:10px; text-decoration:none;}
+  .view-btn svg{width:13px; height:13px; fill:currentColor; transition:transform .15s ease;}
+  .view-btn:hover svg{transform:translateX(2px);}
   .lang{display:flex; align-items:center; gap:6px; font-size:12.5px; color:var(--ink-dim); font-family:'JetBrains Mono',monospace;}
   .lang i{width:9px; height:9px; border-radius:50%; display:inline-block;}
   .tag{font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--teal); background:rgba(79,209,197,0.08); padding:3px 9px; border-radius:5px;}
@@ -242,13 +251,13 @@
       <div class="rule"></div>
     </div>
     <p>
-      Я junior-розробник. Зараз впевнено почуваюсь і на фронтенді, і на бекенді —
+      Я junior-розробник. Зараз впевнено почуваюсь і на фронтенді, і на бекенді -
       тому відкритий до ролей <span class="path">frontend</span>, <span class="path">backend</span> або
       <span class="path">fullstack</span>. Замість довгого списку буззвордів — чотири робочі проєкти нижче:
       інтернет-магазин, Telegram-бот, веб-застосунок і ще один e-commerce на іншому стеку.
     </p>
     <p>
-      Мені цікаво розбиратись, як влаштовані речі під капотом, і доводити навіть невеликі проєкти до робочого стану —
+      Мені цікаво розбиратись, як влаштовані речі під капотом, і доводити навіть невеликі проєкти до робочого стану -
       з нормальною структурою коду, а не "аби запустилось".
     </p>
   </section>
@@ -276,12 +285,18 @@
           фронтенд на React 19 + Vite з анімаціями на Framer Motion.
         </p>
         <div class="repo-meta">
-          <span class="lang"><i style="background:#3178c6"></i>TypeScript</span>
-          <span class="tag">#nestjs</span>
-          <span class="tag">#typeorm</span>
-          <span class="tag">#react-vite</span>
-          <span class="tag">#postgresql</span>
-          <span class="tag">#tailwind</span>
+          <div class="repo-meta-left">
+            <span class="lang"><i style="background:#3178c6"></i>TypeScript</span>
+            <span class="tag">#nestjs</span>
+            <span class="tag">#typeorm</span>
+            <span class="tag">#react-vite</span>
+            <span class="tag">#postgresql</span>
+            <span class="tag">#tailwind</span>
+          </div>
+          <a class="view-btn" href="https://github.com/Svyatoslav3447/jewelry-store" target="_blank" rel="noopener">
+            Переглянути
+            <svg viewBox="0 0 16 16"><path d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06l2.97-2.97H3.75a.75.75 0 0 1 0-1.5h7.44L8.22 4.03a.75.75 0 0 1 0-1.06Z"></path></svg>
+          </a>
         </div>
       </div>
 
@@ -299,10 +314,16 @@
           Django-шаблонах з Bootstrap 5, налаштування середовища — через python-dotenv.
         </p>
         <div class="repo-meta">
-          <span class="lang"><i style="background:var(--gold)"></i>Python</span>
-          <span class="tag">#django</span>
-          <span class="tag">#soundcloud-api</span>
-          <span class="tag">#oauth</span>
+          <div class="repo-meta-left">
+            <span class="lang"><i style="background:var(--gold)"></i>Python</span>
+            <span class="tag">#django</span>
+            <span class="tag">#soundcloud-api</span>
+            <span class="tag">#oauth</span>
+          </div>
+          <a class="view-btn" href="https://github.com/Svyatoslav3447/SoloWay-Bot" target="_blank" rel="noopener">
+            Переглянути
+            <svg viewBox="0 0 16 16"><path d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06l2.97-2.97H3.75a.75.75 0 0 1 0-1.5h7.44L8.22 4.03a.75.75 0 0 1 0-1.06Z"></path></svg>
+          </a>
         </div>
       </div>
 
@@ -319,10 +340,16 @@
           SoundCloud API. Дані зберігаються в SQLite, інтерфейс — Django-шаблони + Bootstrap 5.
         </p>
         <div class="repo-meta">
-          <span class="lang"><i style="background:var(--gold)"></i>Python</span>
-          <span class="tag">#django</span>
-          <span class="tag">#soundcloud-api</span>
-          <span class="tag">#sqlite</span>
+          <div class="repo-meta-left">
+            <span class="lang"><i style="background:var(--gold)"></i>Python</span>
+            <span class="tag">#django</span>
+            <span class="tag">#soundcloud-api</span>
+            <span class="tag">#sqlite</span>
+          </div>
+          <a class="view-btn" href="https://github.com/Svyatoslav3447/Player_WebApp" target="_blank" rel="noopener">
+            Переглянути
+            <svg viewBox="0 0 16 16"><path d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06l2.97-2.97H3.75a.75.75 0 0 1 0-1.5h7.44L8.22 4.03a.75.75 0 0 1 0-1.06Z"></path></svg>
+          </a>
         </div>
       </div>
 
@@ -340,11 +367,17 @@
           збереження даних кошика через LocalStorage.
         </p>
         <div class="repo-meta">
-          <span class="lang"><i style="background:#e34c26"></i>HTML5</span>
-          <span class="lang"><i style="background:#264de4"></i>CSS3</span>
-          <span class="lang"><i style="background:#f0db4f"></i>JavaScript</span>
-          <span class="tag">#vanilla-js</span>
-          <span class="tag">#localstorage</span>
+          <div class="repo-meta-left">
+            <span class="lang"><i style="background:#e34c26"></i>HTML5</span>
+            <span class="lang"><i style="background:#264de4"></i>CSS3</span>
+            <span class="lang"><i style="background:#f0db4f"></i>JavaScript</span>
+            <span class="tag">#vanilla-js</span>
+            <span class="tag">#localstorage</span>
+          </div>
+          <a class="view-btn" href="https://github.com/Svyatoslav3447/Ecobazar" target="_blank" rel="noopener">
+            Переглянути
+            <svg viewBox="0 0 16 16"><path d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06l2.97-2.97H3.75a.75.75 0 0 1 0-1.5h7.44L8.22 4.03a.75.75 0 0 1 0-1.06Z"></path></svg>
+          </a>
         </div>
       </div>
 
@@ -405,7 +438,7 @@
       </div>
       <div class="contact-body">
         <div class="c-line"><span class="k">$ email</span><span class="v placeholder">yurkiv.svyatoslav23@gmail.com</span></div>
-        <div class="c-line"><span class="k">$ telegram</span><span class="v placeholder">@@Sv4345</span></div>
+        <div class="c-line"><span class="k">$ telegram</span><span class="v placeholder">@Sv4345</span></div>
         <div class="c-line"><span class="k">$ github</span><a class="v" href="https://github.com/Svyatoslav3447" target="_blank" rel="noopener">github.com/Svyatoslav3447</a></div>
       </div>
     </div>
