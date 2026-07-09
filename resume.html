@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Юрків Святослав — Junior Fullstack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #10141c;
+    --bg-panel: #171d29;
+    --bg-panel-2: #1d2433;
+    --line: #2a3346;
+    --ink: #eae6dd;
+    --ink-dim: #9aa3b5;
+    --gold: #e8a33d;
+    --teal: #4fd1c5;
+    --red: #e8615f;
+    --radius: 10px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Manrope', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--gold); color:#10141c;}
+  a{color:var(--teal); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+
+  .mono{font-family:'JetBrains Mono', monospace;}
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{outline:2px solid var(--gold); outline-offset:3px;}
+
+  /* ---------- background grid texture ---------- */
+  .bg-grid{
+    position:fixed; inset:0; z-index:-1;
+    background-image:
+      linear-gradient(rgba(234,230,221,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(234,230,221,0.025) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: radial-gradient(ellipse at 50% 0%, black 0%, transparent 75%);
+  }
+
+  /* ---------- nav ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(16,20,28,0.85);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-wrap{
+    max-width:1040px; margin:0 auto; padding:16px 24px;
+    display:flex; align-items:center; justify-content:space-between;
+    gap:16px; flex-wrap:wrap;
+  }
+  .logo{
+    font-family:'JetBrains Mono', monospace;
+    font-weight:700; font-size:15px; color:var(--ink);
+    display:flex; align-items:center; gap:8px;
+  }
+  .logo .dot{width:8px; height:8px; border-radius:50%; background:var(--gold); display:inline-block;}
+  nav ul{
+    list-style:none; display:flex; gap:26px; margin:0; padding:0;
+    font-family:'JetBrains Mono', monospace; font-size:13px;
+  }
+  nav a{color:var(--ink-dim);}
+  nav a:hover{color:var(--gold); text-decoration:none;}
+  nav .idx{color:var(--gold); margin-right:4px;}
+
+  /* ---------- hero / terminal ---------- */
+  .hero{
+    max-width:1040px; margin:0 auto; padding:64px 24px 40px;
+    display:grid; grid-template-columns:1.1fr 1fr; gap:48px; align-items:center;
+  }
+  @media (max-width:860px){ .hero{grid-template-columns:1fr; padding-top:44px;} }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace; font-size:12.5px; color:var(--teal);
+    letter-spacing:0.06em; margin-bottom:14px; display:flex; align-items:center; gap:8px;
+  }
+  .eyebrow::before{content:''; width:18px; height:1px; background:var(--teal); display:inline-block;}
+
+  h1{
+    font-size:44px; line-height:1.12; margin:0 0 18px; font-weight:800; letter-spacing:-0.01em;
+  }
+  h1 span{color:var(--gold);}
+  .lede{color:var(--ink-dim); font-size:16px; max-width:46ch; margin-bottom:28px;}
+
+  .cta-row{display:flex; gap:12px; flex-wrap:wrap;}
+  .btn{
+    font-family:'JetBrains Mono', monospace; font-size:13px; font-weight:500;
+    padding:12px 20px; border-radius:8px; border:1px solid var(--line);
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn.primary{background:var(--gold); color:#10141c; border-color:var(--gold); font-weight:700;}
+  .btn.primary:hover{background:#f0af53; text-decoration:none;}
+  .btn.ghost{color:var(--ink); background:transparent;}
+  .btn.ghost:hover{border-color:var(--teal); color:var(--teal); text-decoration:none;}
+
+  /* terminal window */
+  .terminal{
+    background:var(--bg-panel); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:0 20px 50px -20px rgba(0,0,0,0.6);
+    overflow:hidden;
+  }
+  .term-bar{
+    display:flex; align-items:center; gap:8px; padding:11px 14px;
+    background:var(--bg-panel-2); border-bottom:1px solid var(--line);
+  }
+  .term-dot{width:10px; height:10px; border-radius:50%;}
+  .term-dot.r{background:#e8615f;} .term-dot.y{background:#e8b93d;} .term-dot.g{background:#4fd18a;}
+  .term-title{margin-left:8px; font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--ink-dim);}
+  .term-body{
+    padding:22px 20px; font-family:'JetBrains Mono', monospace; font-size:13.5px; color:var(--ink-dim);
+    min-height:210px;
+  }
+  .term-body .prompt{color:var(--teal);}
+  .term-body .out{color:var(--ink); margin:2px 0 14px;}
+  .cursor{display:inline-block; width:7px; height:15px; background:var(--gold); margin-left:2px; vertical-align:middle; animation:blink 1s step-end infinite;}
+  @keyframes blink{50%{opacity:0;}}
+  .typeline{white-space:pre-wrap;}
+
+  /* ---------- section shell ---------- */
+  section{max-width:1040px; margin:0 auto; padding:70px 24px;}
+  .section-head{display:flex; align-items:baseline; gap:14px; margin-bottom:34px;}
+  .section-tag{font-family:'JetBrains Mono', monospace; color:var(--gold); font-size:13px;}
+  .section-title{font-size:26px; font-weight:800; margin:0;}
+  .rule{height:1px; background:linear-gradient(90deg, var(--line), transparent); flex:1; margin-left:6px;}
+
+  /* about */
+  #about p{color:var(--ink-dim); max-width:70ch; font-size:15.5px;}
+  #about .path{color:var(--ink); font-family:'JetBrains Mono',monospace; font-size:13px; background:var(--bg-panel); border:1px solid var(--line); padding:2px 8px; border-radius:5px;}
+
+  /* ---------- projects as repo cards ---------- */
+  .repo-list{display:flex; flex-direction:column; gap:14px;}
+  .repo-card{
+    background:var(--bg-panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:22px 24px; transition:border-color .2s ease, transform .2s ease;
+  }
+  .repo-card:hover{border-color:var(--teal); transform:translateY(-2px);}
+  .repo-top{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap;}
+  .repo-name{font-family:'JetBrains Mono',monospace; font-weight:700; font-size:16px; display:flex; align-items:center; gap:8px;}
+  .repo-name svg{width:16px; height:16px; fill:var(--ink-dim);}
+  .repo-name a{color:var(--ink);}
+  .repo-name a:hover{color:var(--teal); text-decoration:none;}
+  .repo-badge{
+    font-family:'JetBrains Mono',monospace; font-size:11px; padding:3px 9px; border-radius:20px;
+    border:1px solid var(--line); color:var(--ink-dim); white-space:nowrap;
+  }
+  .repo-desc{color:var(--ink-dim); font-size:14.5px; margin:10px 0 14px; max-width:65ch;}
+  .repo-meta{display:flex; gap:16px; flex-wrap:wrap; align-items:center;}
+  .lang{display:flex; align-items:center; gap:6px; font-size:12.5px; color:var(--ink-dim); font-family:'JetBrains Mono',monospace;}
+  .lang i{width:9px; height:9px; border-radius:50%; display:inline-block;}
+  .tag{font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--teal); background:rgba(79,209,197,0.08); padding:3px 9px; border-radius:5px;}
+
+  /* ---------- skills as manifest ---------- */
+  .manifest{
+    background:var(--bg-panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px 28px; font-family:'JetBrains Mono', monospace; font-size:13.5px;
+  }
+  .manifest .file-name{color:var(--ink-dim); font-size:12px; margin-bottom:16px;}
+  .manifest .brace{color:var(--ink-dim);}
+  .m-group{margin-bottom:6px;}
+  .m-key{color:var(--gold);}
+  .m-arr{color:var(--ink-dim);}
+  .skill-pill{
+    display:inline-block; color:var(--ink); background:var(--bg-panel-2); border:1px solid var(--line);
+    padding:3px 10px; border-radius:6px; margin:3px 4px 3px 0; font-size:12.5px;
+  }
+  .m-indent{padding-left:22px;}
+
+  /* ---------- contact ---------- */
+  .contact-term{
+    background:var(--bg-panel); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;
+  }
+  .contact-body{padding:26px 26px 30px; font-family:'JetBrains Mono',monospace; font-size:14px;}
+  .c-line{display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap; align-items:baseline;}
+  .c-line .k{color:var(--teal); min-width:110px;}
+  .c-line .v{color:var(--ink);}
+  .placeholder{color:var(--ink-dim); font-style:italic;}
+
+  footer{
+    border-top:1px solid var(--line); padding:28px 24px; text-align:center;
+    color:var(--ink-dim); font-family:'JetBrains Mono',monospace; font-size:12px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .cursor{animation:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+
+<header>
+  <div class="nav-wrap">
+    <div class="logo"><span class="dot"></span>svyatoslav.dev</div>
+    <nav>
+      <ul>
+        <li><a href="#about"><span class="idx">01</span>Про мене</a></li>
+        <li><a href="#projects"><span class="idx">02</span>Проєкти</a></li>
+        <li><a href="#skills"><span class="idx">03</span>Навички</a></li>
+        <li><a href="#contact"><span class="idx">04</span>Контакти</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="top" style="padding-top:64px;">
+    <div>
+      <div class="eyebrow">available for junior positions</div>
+      <h1>Юрків Святослав —<br><span>fullstack</span> у процесі становлення.</h1>
+      <p class="lede">Пишу код на фронті й на бекенді, вчуся швидко і люблю доводити пет-проєкти до стану "можна показати людям". Нижче — реальні репозиторії, а не абстрактне "expert level".</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#projects">Дивитись проєкти</a>
+        <a class="btn ghost" href="#contact">Написати мені</a>
+      </div>
+    </div>
+
+    <div class="terminal">
+      <div class="term-bar">
+        <span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span>
+        <span class="term-title">svyatoslav — zsh</span>
+      </div>
+      <div class="term-body" id="termBody"></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="section-head">
+      <span class="section-tag">01</span>
+      <h2 class="section-title">Про мене</h2>
+      <div class="rule"></div>
+    </div>
+    <p>
+      Я junior-розробник, який шукає першу серйозну команду. Зараз впевнено почуваюсь і на фронтенді, і на бекенді —
+      тому відкритий до ролей <span class="path">frontend</span>, <span class="path">backend</span> або
+      <span class="path">fullstack</span>. Замість довгого списку буззвордів — чотири робочі проєкти нижче:
+      інтернет-магазин, Telegram-бот, веб-застосунок і ще один e-commerce на іншому стеку.
+    </p>
+    <p>
+      Мені цікаво розбиратись, як влаштовані речі під капотом, і доводити навіть невеликі проєкти до робочого стану —
+      з нормальною структурою коду, а не "аби запустилось".
+    </p>
+  </section>
+
+  <section id="projects">
+    <div class="section-head">
+      <span class="section-tag">02</span>
+      <h2 class="section-title">Проєкти</h2>
+      <div class="rule"></div>
+    </div>
+
+    <div class="repo-list">
+
+      <div class="repo-card">
+        <div class="repo-top">
+          <div class="repo-name">
+            <svg viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 1 1 0-1.5h1.75v-2H4.5a1 1 0 0 0-.83 1.556.75.75 0 1 1-1.24-.844A2.498 2.498 0 0 1 2 11.5Zm10.5-1H4.5a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8Z"></path></svg>
+            <a href="https://github.com/Svyatoslav3447/jewelry-store" target="_blank" rel="noopener">jewelry-store</a>
+          </div>
+          <span class="repo-badge">fullstack · monorepo</span>
+        </div>
+        <p class="repo-desc">
+          Монорепо інтернет-магазину ювелірних виробів: окремі backend і frontend.
+          Бекенд на NestJS + TypeORM з JWT-автентифікацією та захистом через Helmet,
+          фронтенд на React 19 + Vite з анімаціями на Framer Motion.
+        </p>
+        <div class="repo-meta">
+          <span class="lang"><i style="background:#3178c6"></i>TypeScript</span>
+          <span class="tag">#nestjs</span>
+          <span class="tag">#typeorm</span>
+          <span class="tag">#react-vite</span>
+          <span class="tag">#postgresql</span>
+          <span class="tag">#tailwind</span>
+        </div>
+      </div>
+
+      <div class="repo-card">
+        <div class="repo-top">
+          <div class="repo-name">
+            <svg viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 1 1 0-1.5h1.75v-2H4.5a1 1 0 0 0-.83 1.556.75.75 0 1 1-1.24-.844A2.498 2.498 0 0 1 2 11.5Zm10.5-1H4.5a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8Z"></path></svg>
+            <a href="https://github.com/Svyatoslav3447/SoloWay-Bot" target="_blank" rel="noopener">SoloWay-Bot</a>
+          </div>
+          <span class="repo-badge">web app · music</span>
+        </div>
+        <p class="repo-desc">
+          Веб-застосунок на Django з авторизацією через SoundCloud OAuth
+          (social-auth-app-django) та запитами до SoundCloud API. Інтерфейс — на
+          Django-шаблонах з Bootstrap 5, налаштування середовища — через python-dotenv.
+        </p>
+        <div class="repo-meta">
+          <span class="lang"><i style="background:var(--gold)"></i>Python</span>
+          <span class="tag">#django</span>
+          <span class="tag">#soundcloud-api</span>
+          <span class="tag">#oauth</span>
+        </div>
+      </div>
+
+      <div class="repo-card">
+        <div class="repo-top">
+          <div class="repo-name">
+            <svg viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 1 1 0-1.5h1.75v-2H4.5a1 1 0 0 0-.83 1.556.75.75 0 1 1-1.24-.844A2.498 2.498 0 0 1 2 11.5Zm10.5-1H4.5a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8Z"></path></svg>
+            <a href="https://github.com/Svyatoslav3447/Player_WebApp" target="_blank" rel="noopener">Player_WebApp</a>
+          </div>
+          <span class="repo-badge">web app · music</span>
+        </div>
+        <p class="repo-desc">
+          Веб-плеєр на Django 5.2.7 з авторизацією через SoundCloud OAuth і роботою з
+          SoundCloud API. Дані зберігаються в SQLite, інтерфейс — Django-шаблони + Bootstrap 5.
+        </p>
+        <div class="repo-meta">
+          <span class="lang"><i style="background:var(--gold)"></i>Python</span>
+          <span class="tag">#django</span>
+          <span class="tag">#soundcloud-api</span>
+          <span class="tag">#sqlite</span>
+        </div>
+      </div>
+
+      <div class="repo-card">
+        <div class="repo-top">
+          <div class="repo-name">
+            <svg viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 1 1 0-1.5h1.75v-2H4.5a1 1 0 0 0-.83 1.556.75.75 0 1 1-1.24-.844A2.498 2.498 0 0 1 2 11.5Zm10.5-1H4.5a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8Z"></path></svg>
+            <a href="https://github.com/Svyatoslav3447/Ecobazar" target="_blank" rel="noopener">Ecobazar</a>
+          </div>
+          <span class="repo-badge">frontend · без фреймворків</span>
+        </div>
+        <p class="repo-desc">
+          Онлайн-магазин з екоспрямуванням, зроблений на чистих HTML5/CSS3/JavaScript —
+          без фреймворків. Адаптивна верстка на Flexbox/Grid, робота з DOM та JSON,
+          збереження даних кошика через LocalStorage.
+        </p>
+        <div class="repo-meta">
+          <span class="lang"><i style="background:#e34c26"></i>HTML5</span>
+          <span class="lang"><i style="background:#264de4"></i>CSS3</span>
+          <span class="lang"><i style="background:#f0db4f"></i>JavaScript</span>
+          <span class="tag">#vanilla-js</span>
+          <span class="tag">#localstorage</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-head">
+      <span class="section-tag">03</span>
+      <h2 class="section-title">Навички</h2>
+      <div class="rule"></div>
+    </div>
+
+    <div class="manifest">
+      <div class="file-name">$ cat skills.json</div>
+      <div class="brace">{</div>
+
+      <div class="m-indent">
+        <div class="m-group"><span class="m-key">"frontend"</span><span class="m-arr">:</span> [</div>
+        <div class="m-indent">
+          <span class="skill-pill">HTML/CSS</span><span class="skill-pill">HTML верстка</span><span class="skill-pill">JavaScript</span><span class="skill-pill">TypeScript</span><span class="skill-pill">React.js</span><span class="skill-pill">Vite</span><span class="skill-pill">Tailwind CSS</span>
+        </div>
+        <div>],</div>
+
+        <div class="m-group"><span class="m-key">"backend"</span><span class="m-arr">:</span> [</div>
+        <div class="m-indent">
+          <span class="skill-pill">Python</span><span class="skill-pill">Django</span><span class="skill-pill">Node.js</span><span class="skill-pill">NestJS</span>
+        </div>
+        <div>],</div>
+
+        <div class="m-group"><span class="m-key">"data"</span><span class="m-arr">:</span> [</div>
+        <div class="m-indent">
+          <span class="skill-pill">PostgreSQL</span><span class="skill-pill">MySQL</span><span class="skill-pill">SQLite</span><span class="skill-pill">Supabase</span><span class="skill-pill">TypeORM</span>
+        </div>
+        <div>],</div>
+
+        <div class="m-group"><span class="m-key">"tools"</span><span class="m-arr">:</span> [</div>
+        <div class="m-indent">
+          <span class="skill-pill">Git</span><span class="skill-pill">GitHub</span><span class="skill-pill">Figma</span><span class="skill-pill">Postman</span><span class="skill-pill">JWT / OAuth</span><span class="skill-pill">Jest</span><span class="skill-pill">ESLint</span>
+        </div>
+        <div>]</div>
+      </div>
+      <div class="brace">}</div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-head">
+      <span class="section-tag">04</span>
+      <h2 class="section-title">Контакти</h2>
+      <div class="rule"></div>
+    </div>
+
+    <div class="contact-term">
+      <div class="term-bar">
+        <span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span>
+        <span class="term-title">contact — zsh</span>
+      </div>
+      <div class="contact-body">
+        <div class="c-line"><span class="k">$ email</span><span class="v placeholder">your@email.com</span></div>
+        <div class="c-line"><span class="k">$ telegram</span><span class="v placeholder">@your_username</span></div>
+        <div class="c-line"><span class="k">$ github</span><a class="v" href="https://github.com/Svyatoslav3447" target="_blank" rel="noopener">github.com/Svyatoslav3447</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © 2026 Юрків Святослав · зроблено для того, щоб код нарешті побачили люди, а не тільки git log
+</footer>
+
+<script>
+  const lines = [
+    { p: "whoami", o: "Юрків Святослав" },
+    { p: "cat role.txt", o: "Junior Frontend / Backend / Fullstack Developer" },
+    { p: "ls status/", o: "open_to_work.true" }
+  ];
+  const body = document.getElementById('termBody');
+  let li = 0, ci = 0, phase = 'prompt';
+
+  function step(){
+    if(li >= lines.length){
+      body.innerHTML += '<span class="prompt">$ </span><span class="cursor"></span>';
+      return;
+    }
+    const current = lines[li];
+    if(phase === 'prompt'){
+      if(ci === 0){
+        const div = document.createElement('div');
+        div.className = 'typeline';
+        div.innerHTML = '<span class="prompt">$ </span><span class="typed"></span><span class="cursor"></span>';
+        body.appendChild(div);
+      }
+      const div = body.lastElementChild;
+      const typed = div.querySelector('.typed');
+      if(ci < current.p.length){
+        typed.textContent += current.p[ci];
+        ci++;
+        setTimeout(step, 38);
+      } else {
+        div.querySelector('.cursor').remove();
+        phase = 'out'; ci = 0;
+        setTimeout(step, 220);
+      }
+    } else {
+      const div = document.createElement('div');
+      div.className = 'out';
+      div.textContent = current.o;
+      body.appendChild(div);
+      li++; phase = 'prompt'; ci = 0;
+      setTimeout(step, 320);
+    }
+  }
+  step();
+</script>
+
+</body>
+</html>
