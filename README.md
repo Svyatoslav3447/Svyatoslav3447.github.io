@@ -52,8 +52,8 @@ Junior-розробник, який шукає першу серйозну ко�
 
 ## Контакти
 
-- 📧 Email: `your@email.com`
-- 💬 Telegram: `@your_username`
+- 📧 Email: `yurkiv.svyatoslav23@gmail.com`
+- 💬 Telegram: `@@Sv4345`
 - 🐙 GitHub: [github.com/Svyatoslav3447](https://github.com/Svyatoslav3447)
 
 ---
